@@ -37,7 +37,6 @@ public class Data_Kendaraan extends javax.swing.JFrame {
     txtTotal.setEditable(false);
 }
 
-    // ================= HITUNG TOTAL =================
 private void hitungTotal() {
     int harga = Integer.parseInt(txtHarga.getText());
     int jam = Integer.parseInt(txtJam.getText());
@@ -45,7 +44,6 @@ private void hitungTotal() {
     txtTotal.setText(String.valueOf(total));
 }
 
-// ================= CLEAR =================
 private void clearForm() {
     isClearing = true;
 
@@ -55,13 +53,12 @@ private void clearForm() {
     txtJam.setText("");
     txtTotal.setText("");
 
-    cbPilih.setSelectedIndex(-1); // tidak pilih apa-apa
+    cbPilih.setSelectedIndex(-1);
     btnEdit.setEnabled(false);
 
     isClearing = false;
 }
 
-// Method lama tetap ada untuk menampilkan semua data
 private void tampilData() {
     DefaultTableModel model = new DefaultTableModel();
     model.addColumn("PLAT NOMOR");
@@ -91,7 +88,6 @@ private void tampilData() {
     }
 }
 
-// Method baru overload untuk search berdasarkan plat
 private void tampilData(String platCari) {
     DefaultTableModel model = new DefaultTableModel();
     model.addColumn("PLAT NOMOR");
@@ -145,14 +141,12 @@ private void exportExcel(JTable table) {
         Workbook workbook = new XSSFWorkbook();
         Sheet sheet = workbook.createSheet("Data Parkir");
 
-        // ================= HEADER =================
         Row header = sheet.createRow(0);
         for (int i = 0; i < table.getColumnCount(); i++) {
             Cell cell = header.createCell(i);
             cell.setCellValue(table.getColumnName(i));
         }
 
-        // ================= DATA =================
         for (int i = 0; i < table.getRowCount(); i++) {
             Row row = sheet.createRow(i + 1);
             for (int j = 0; j < table.getColumnCount(); j++) {
@@ -162,7 +156,6 @@ private void exportExcel(JTable table) {
             }
         }
 
-        // Auto size kolom
         for (int i = 0; i < table.getColumnCount(); i++) {
             sheet.autoSizeColumn(i);
         }
@@ -634,12 +627,12 @@ private void exportExcel(JTable table) {
         Connection c = Koneksi.getConnection();
         PreparedStatement p = c.prepareStatement(sql);
 
-        p.setString(1, txtPlat.getText());      // PLAT BARU
+        p.setString(1, txtPlat.getText());
         p.setString(2, txtJenis.getText());
         p.setInt(3, Integer.parseInt(txtHarga.getText()));
         p.setInt(4, Integer.parseInt(txtJam.getText()));
         p.setInt(5, Integer.parseInt(txtTotal.getText()));
-        p.setString(6, platLama);               // PLAT LAMA
+        p.setString(6, platLama);
 
         p.executeUpdate();
 
@@ -664,7 +657,6 @@ private void exportExcel(JTable table) {
         txtJam.setText(tblParkir.getValueAt(baris, 3).toString());
         txtTotal.setText(tblParkir.getValueAt(baris, 4).toString());
 
-        // SIMPAN PLAT LAMA
         platLama = txtPlat.getText();
 
         btnEdit.setEnabled(true);
@@ -682,7 +674,7 @@ private void exportExcel(JTable table) {
     private void btnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCariActionPerformed
          String strInput = JOptionPane.showInputDialog(this, "Silahkan Masukkan Plat Nomor:");
     if(strInput != null) {
-        tampilData(strInput.trim()); // memanggil method baru
+        tampilData(strInput.trim());
     }
     }//GEN-LAST:event_btnCariActionPerformed
 
@@ -692,9 +684,9 @@ private void exportExcel(JTable table) {
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void btnRefreshActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRefreshActionPerformed
-       tampilData();          // tampilkan semua data
-    clearForm();           // bersihkan form (opsional tapi disarankan)
-    txtPlat.setEnabled(true); // pastikan plat bisa diisi lagi
+       tampilData();
+    clearForm();
+    txtPlat.setEnabled(true);
     }//GEN-LAST:event_btnRefreshActionPerformed
 
     /**
