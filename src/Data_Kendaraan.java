@@ -32,8 +32,7 @@ public class Data_Kendaraan extends javax.swing.JFrame {
     initComponents();
     System.out.println(Koneksi.getConnection());
     tampilData();
-     btnEdit.setEnabled(false);
-
+    btnEdit.setEnabled(false);
     txtTotal.setEditable(false);
 }
 

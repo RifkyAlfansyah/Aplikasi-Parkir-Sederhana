@@ -22,7 +22,6 @@ public class Koneksi {
                 String url = "jdbc:mysql://localhost:3306/parkir_db";
                 String user = "root";
                 String pass = "";
-
                 Class.forName("com.mysql.cj.jdbc.Driver");
                 conn = DriverManager.getConnection(url, user, pass);
             }

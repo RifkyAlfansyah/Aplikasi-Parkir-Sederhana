@@ -19,7 +19,6 @@ public class Koneksi_db {
     public static void openConnection() {
         try {
             Class.forName("com.mysql.cj.jdbc.Driver");
-
             String url = "jdbc:mysql://localhost:3306/parkir_db?serverTimezone=UTC";
             conn = DriverManager.getConnection(url, "root", "");
 

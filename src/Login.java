@@ -128,6 +128,7 @@ public class Login extends javax.swing.JFrame {
                 TxtPassword.setText("");
                 TxtPassword.requestFocus();
             }
+            
         } else {
             JOptionPane.showMessageDialog(rootPane, "User tidak ditemukan");
             TxtUsername.setText("");
